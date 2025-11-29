@@ -1,25 +1,63 @@
-import { Controller, Get } from '@nestjs/common';
+
+import type { AppFilter } from 'src/types/AppTypes';
+import {
+  CreateAppointmentDTO,
+  UpdateAppointmentDTO,
+} from './dtos/appointments.dto';
+import {
+  Controller,
+  Get,
+  Param,
+  Post,
+  Put,
+  Body,
+  Delete, Query,
+  UseGuards,
+  Request
+} from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
+import { JwtAuthGuard } from 'src/auth/auth.guard';
 
-@Controller({})
+@Controller('appointments')
+@UseGuards(JwtAuthGuard) 
 export class AppointmentsController {
-  appointmentsService: AppointmentsService;
+  constructor(private appointmentsService: AppointmentsService) {}
 
-  constructor(appointmentsService: AppointmentsService) {
-    this.appointmentsService = appointmentsService;
-  }
-
-  @Get('/appointments')
+  @Get('/')
   async getAllAppointments() {
     return this.appointmentsService.getAllAppointments();
   }
 
-  @Get('/appointments/:appId')
-  async getAppointmentsById() {
-    return this.appointmentsService.getAppointmentsById();
+  @Get('/:appId')
+  async getAppointmentsById(@Param() appId: string) {
+    return this.appointmentsService.getAppointmentsById(appId); // Esto me devuelve el objeto completo
   }
-  @Get('/appointments/users/:userId')
-  async getAppointmentsByUser() {
-    return this.appointmentsService.getAppointmentsByUser();
+
+  @Get('/users/:userId')
+  async getAppointmentsByUser(@Param() userId: string) {
+    return this.appointmentsService.getAppointmentsByUser(userId); //Esto devoleria un array
+  }
+
+  @Get('/:appId')
+  async getFilteredAppointments(
+    @Param('appId') appId: string,
+    @Query() filters: AppFilter,
+  ) {
+    return this.appointmentsService.getFilteredAppointments(appId, filters);
+  }
+
+ @Post('create-app')
+  create(@Body() createAppointmentDto: any, @Request() req) {
+    return this.appointmentsService.createAppointment(createAppointmentDto, req.user.userId);
+  }
+
+  @Put('/update-app')
+  async updateAppointment(@Body() appointment: UpdateAppointmentDTO) {
+    return this.appointmentsService.updateAppointment(appointment);
+  }
+
+  @Delete('/delete-app')
+  async deleteAppointment() {
+    return this.appointmentsService.deleteAppointment();
   }
 }
