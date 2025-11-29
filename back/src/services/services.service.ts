@@ -14,10 +14,7 @@ export class ServicesService {
     return this.servicesRepository.find({ where: { isActive: true } });
   }
 
-  async create(createServiceDto: { name: string; price: number; description?: string }) {
-    const service = this.servicesRepository.create(createServiceDto);
-    return this.servicesRepository.save(service);
-  }
+
 
   async findOne(id: number) {
     return this.servicesRepository.findOne({ where: { id } });

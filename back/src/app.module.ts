@@ -4,9 +4,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
-import { ServicesModule } from './services/services.module'; 
+import { ServicesModule } from './services/services.module';
 import { ArtistsModule } from './artists/artists.module';
 import { WorkingHoursModule } from './working-hours/working-hours.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { WorkingHoursModule } from './working-hours/working-hours.module';
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: true,
     }),
+    AdminModule,
     AppointmentsModule,
     UsersModule,
     AuthModule,
