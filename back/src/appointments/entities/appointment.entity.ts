@@ -22,8 +22,8 @@ export class Appointment {
   @Column()
   tattooist: string; // "Leo", "Sofi", "Maxi"
 
-  @Column({ default: 'Activo' }) 
-  status: string; 
+  @Column({ default: 'Activo' })
+  status: string;
 
   @Column({ nullable: true })
   description?: string;
@@ -44,4 +44,7 @@ export class Appointment {
   @ManyToOne(() => Service)
   @JoinColumn({ name: 'serviceId' })
   service: Service;
+
+  @Column()
+  phone: string;
 }

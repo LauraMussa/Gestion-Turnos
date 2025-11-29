@@ -4,7 +4,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
-import { ServicesModule } from './services/services.module';  // ← ¿ESTÁ?
+import { ServicesModule } from './services/services.module'; // ← ¿ESTÁ?
+import { ArtistsService } from './artists/artists.service';
+import { ArtistsModule } from './artists/artists.module';
+import { WorkingHoursModule } from './working-hours/working-hours.module';
 
 @Module({
   imports: [
@@ -18,7 +21,9 @@ import { ServicesModule } from './services/services.module';  // ← ¿ESTÁ?
     AppointmentsModule,
     UsersModule,
     AuthModule,
-    ServicesModule,  
+    ServicesModule,
+    ArtistsModule,
+    WorkingHoursModule,
   ],
 })
 export class AppModule {}

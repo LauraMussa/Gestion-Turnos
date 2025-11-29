@@ -33,8 +33,10 @@ export class UsersService {
 
   /////// Encuentra usuarios con turnos ///////
   async findAllWithRelations() {
-    return this.usersRepository.find({
+    const usersWithAppointments = await this.usersRepository.find({
       relations: ['appointments'],
     });
+
+    return usersWithAppointments.filter((user) => user.appointments.length > 0);
   }
 }

@@ -1,11 +1,11 @@
 import {
   IsDateString,
   IsEnum,
+  IsMobilePhone,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-  IsUUID,
   Min,
 } from 'class-validator';
 import { AppStatus } from 'src/types/AppTypes';
@@ -34,6 +34,14 @@ export class CreateAppointmentDto {
   @IsNumber()
   @Min(1, { message: 'serviceId debe ser mayor a 0' })
   serviceId: number;
+
+  @IsMobilePhone(
+    'es-AR',
+    {},
+    { message: 'Teléfono inválido (ej: +5491123456789)' },
+  )
+  @IsNotEmpty()
+  phone: string;
 }
 
 export class UpdateAppointmentDTO {
