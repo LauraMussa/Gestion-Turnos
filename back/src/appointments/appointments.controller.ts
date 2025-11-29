@@ -46,12 +46,12 @@ export class AppointmentsController {
     return this.appointmentsService.getFilteredAppointments(appId, filters);
   }
 
-  @Get('available/:date/:tattooist')
+  @Get('available/:date/:artistId')
   async getAvailableTimes(
     @Param('date') date: string,
-    @Param('tattooist') tattooist: string,
+    @Param('artistId') artistId: number,
   ) {
-    return this.appointmentsService.getAvailableTimes(date, tattooist);
+    return this.appointmentsService.getAvailableTimes(date, artistId);
   }
 
   @Post('create-app')

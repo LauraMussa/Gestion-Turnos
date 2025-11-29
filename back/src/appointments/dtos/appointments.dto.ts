@@ -19,9 +19,9 @@ export class CreateAppointmentDto {
   @IsNotEmpty()
   time: string;
 
-  @IsString()
-  @IsNotEmpty()
-  tattooist: string;
+  @IsNumber()
+  @Min(1)
+  artistId: number;
 
   @IsString()
   @IsOptional()

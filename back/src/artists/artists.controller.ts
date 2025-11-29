@@ -13,7 +13,6 @@ import { ArtistsService } from './artists.service';
 import { CreateArtistDto } from './entities/artist.entity';
 
 @Controller('artists')
-
 export class ArtistsController {
   constructor(private artistsService: ArtistsService) {}
 
@@ -26,6 +25,12 @@ export class ArtistsController {
   @Get()
   findAll() {
     return this.artistsService.findAll();
+  }
+
+  @Get('with-appointments') 
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  findAllWithAppointments() {
+    return this.artistsService.findAllWithAppointments();
   }
 
   @Delete(':id')

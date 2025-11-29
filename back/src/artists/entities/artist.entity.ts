@@ -1,5 +1,6 @@
 import { IsNotEmpty, IsString } from "class-validator";
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Appointment } from "src/appointments/entities/appointment.entity";
+import { Column, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class Artist {
@@ -14,6 +15,12 @@ export class Artist {
 
   @Column({ default: true })
   isActive: boolean;
+
+  @DeleteDateColumn()  
+  deletedAt?: Date; 
+
+  @OneToMany(() => Appointment, appointment => appointment.artist)  // ← NUEVO
+  appointments: Appointment[]; 
 }
 
 export class CreateArtistDto {

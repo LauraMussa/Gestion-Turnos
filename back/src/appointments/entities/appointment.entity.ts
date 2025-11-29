@@ -1,3 +1,4 @@
+import { Artist } from 'src/artists/entities/artist.entity';
 import { Service } from 'src/services/entities/service.entity';
 import { User } from 'src/users/entities/user.entity';
 import {
@@ -18,9 +19,6 @@ export class Appointment {
 
   @Column()
   time: string; // "14:00", "16:30"
-
-  @Column()
-  tattooist: string; // "Leo", "Sofi", "Maxi"
 
   @Column({ default: 'Activo' })
   status: string;
@@ -47,4 +45,11 @@ export class Appointment {
 
   @Column()
   phone: string;
+
+  @ManyToOne(() => Artist, (artist) => artist.appointments) 
+  @JoinColumn({ name: 'artistId' })
+  artist: Artist;
+
+  @Column()
+  artistId: number;
 }
