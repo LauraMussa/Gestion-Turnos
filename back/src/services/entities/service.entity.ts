@@ -9,7 +9,7 @@ export class Service {
   name: string;  // "Cover Up", "Continuar Tatuaje", "Linework", etc
 
   @Column()
-  price: number;  // 50000, 80000, etc
+  price: number;  
 
   @Column({ nullable: true })
   description?: string;

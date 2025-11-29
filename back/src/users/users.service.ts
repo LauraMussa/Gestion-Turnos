@@ -11,6 +11,7 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) {}
 
+  /////// Crea un usuario ///////
   async createUser(
     email: string,
     password: string,
@@ -25,7 +26,15 @@ export class UsersService {
     return this.usersRepository.save(user);
   }
 
+  /////// Encuentra uduario por mail ///////
   async findByEmail(email: string): Promise<User | null> {
     return this.usersRepository.findOne({ where: { email } });
+  }
+
+  /////// Encuentra usuarios con turnos ///////
+  async findAllWithRelations() {
+    return this.usersRepository.find({
+      relations: ['appointments'],
+    });
   }
 }

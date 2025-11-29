@@ -2,30 +2,38 @@ import {
   IsDateString,
   IsEnum,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
   IsUUID,
+  Min,
 } from 'class-validator';
 import { AppStatus } from 'src/types/AppTypes';
 
-export class CreateAppointmentDTO {
-  @IsUUID() 
-  @IsNotEmpty({ message: 'userId es requerido' })
-  userId: string;  
-
-  @IsString()
-  @IsNotEmpty()
-  @IsEnum(AppStatus)
-  status: AppStatus;
-
-  @IsString()
-  @IsNotEmpty()
+export class CreateAppointmentDto {
   @IsDateString()
+  @IsNotEmpty()
   date: string;
 
   @IsString()
   @IsNotEmpty()
-  service: string;
+  time: string;
+
+  @IsString()
+  @IsNotEmpty()
+  tattooist: string;
+
+  @IsString()
+  @IsOptional()
+  description?: string;
+
+  @IsString({ each: true })
+  @IsOptional()
+  pictures?: string[];
+
+  @IsNumber()
+  @Min(1, { message: 'serviceId debe ser mayor a 0' })
+  serviceId: number;
 }
 
 export class UpdateAppointmentDTO {

@@ -1,14 +1,15 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { ServicesModule } from './services/services.module';  // ← ¿ESTÁ?
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
- TypeOrmModule.forRoot({
+    TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'database.db',
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
@@ -17,6 +18,7 @@ import { AuthModule } from './auth/auth.module';
     AppointmentsModule,
     UsersModule,
     AuthModule,
+    ServicesModule,  
   ],
 })
 export class AppModule {}

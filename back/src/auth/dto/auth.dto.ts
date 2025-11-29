@@ -8,6 +8,7 @@ import {
   Validate,
 } from 'class-validator';
 import { EqualPasswordsValidator } from 'src/validators/equal-passwords.validator';
+import { PasswordValidator } from 'src/validators/password-validator';
 
 export class RegisterDto {
   @IsString()
@@ -20,17 +21,15 @@ export class RegisterDto {
 
   @IsString()
   @IsNotEmpty()
-  @MinLength(8, { message: 'Mínimo 8 caracteres' })
-  @MaxLength(30, { message: 'Máximo 30 caracteres' })
-  @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/, {
-    message: 'Debe tener mayúscula, minúscula y número',
+  @Validate(PasswordValidator, {
+    message: 'La contraseña no cumple requisitos',
   })
   password: string;
 
   @IsString()
   @IsNotEmpty()
   @Validate(EqualPasswordsValidator)
-  repeatPassword: string; 
+  repeatPassword: string;
 }
 
 export class LoginDto {

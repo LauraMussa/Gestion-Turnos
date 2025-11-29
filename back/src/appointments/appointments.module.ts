@@ -1,16 +1,15 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';  
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentsController } from './appointments.controller';
 import { AppointmentsService } from './appointments.service';
-import { Appointment } from './entities/appointment.entity'; 
-import { User } from '../users/entities/user.entity'; 
+import { Appointment } from './entities/appointment.entity';
+import { User } from '../users/entities/user.entity';
+import { Service } from 'src/services/entities/service.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Appointment, User]),  
-  ],
+  imports: [TypeOrmModule.forFeature([Appointment, User, Service])],
   controllers: [AppointmentsController],
   providers: [AppointmentsService],
-  exports: [AppointmentsService],  
+  exports: [AppointmentsService],
 })
 export class AppointmentsModule {}

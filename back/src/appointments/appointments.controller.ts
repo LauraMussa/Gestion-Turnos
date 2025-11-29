@@ -1,7 +1,6 @@
-
 import type { AppFilter } from 'src/types/AppTypes';
 import {
-  CreateAppointmentDTO,
+  CreateAppointmentDto,
   UpdateAppointmentDTO,
 } from './dtos/appointments.dto';
 import {
@@ -11,15 +10,16 @@ import {
   Post,
   Put,
   Body,
-  Delete, Query,
+  Delete,
+  Query,
   UseGuards,
-  Request
+  Request,
 } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
-import { JwtAuthGuard } from 'src/auth/auth.guard';
+import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
 
 @Controller('appointments')
-@UseGuards(JwtAuthGuard) 
+@UseGuards(JwtAuthGuard)
 export class AppointmentsController {
   constructor(private appointmentsService: AppointmentsService) {}
 
@@ -46,9 +46,12 @@ export class AppointmentsController {
     return this.appointmentsService.getFilteredAppointments(appId, filters);
   }
 
- @Post('create-app')
-  create(@Body() createAppointmentDto: any, @Request() req) {
-    return this.appointmentsService.createAppointment(createAppointmentDto, req.user.userId);
+  @Post('create-app')
+  create(@Body() createAppointmentDto: CreateAppointmentDto, @Request() req) {
+    return this.appointmentsService.createAppointment(
+      createAppointmentDto,
+      req.user.userId,
+    );
   }
 
   @Put('/update-app')

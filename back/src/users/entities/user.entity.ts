@@ -15,6 +15,11 @@ export class User {
   @Column()
   name: string;
 
-  @OneToMany(() => Appointment, appointment => appointment.user)
+  @Column({
+    default: 'USER', /////// puede ser USER o ADMIN
+  })
+  role: string; 
+
+  @OneToMany(() => Appointment, (appointment) => appointment.user)
   appointments: Appointment[];
 }
