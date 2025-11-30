@@ -1,10 +1,11 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Appointment } from '../../appointments/entities/appointment.entity';
+import { IsOptional } from 'class-validator';
 
-@Entity()
+@Entity('users')
 export class User {
-  @PrimaryGeneratedColumn()
-  id: number;
+  @Column({ primary: true, type: 'uuid', default: () => 'gen_random_uuid()' })
+  id: string;
 
   @Column({ unique: true })
   email: string;
@@ -18,7 +19,11 @@ export class User {
   @Column({
     default: 'USER', /////// puede ser USER o ADMIN
   })
-  role: string; 
+  role: string;
+
+  @Column()
+  @IsOptional()
+  dateOfBirth: string;
 
   @OneToMany(() => Appointment, (appointment) => appointment.user)
   appointments: Appointment[];

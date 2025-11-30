@@ -14,12 +14,12 @@ export class UsersService {
     private appointmentsRepository: Repository<Appointment>,
   ) {}
 
-  /////// Crea un usuario ///////
   async createUser(
     email: string,
     password: string,
     name: string,
     role: string = 'USER',
+    dateOfBirth?: string,
   ): Promise<User> {
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = this.usersRepository.create({
@@ -27,6 +27,7 @@ export class UsersService {
       password: hashedPassword,
       name,
       role,
+      dateOfBirth,
     });
     return this.usersRepository.save(user);
   }
@@ -43,7 +44,7 @@ export class UsersService {
     return usersWithAppointments.filter((user) => user.appointments.length > 0);
   }
 
-  async findUserWithAppointments(id: number) {
+  async findUserWithAppointments(id: string) {
     const user = await this.usersRepository.findOne({ where: { id } });
 
     const appointments = await this.appointmentsRepository.find({
@@ -56,5 +57,28 @@ export class UsersService {
     });
 
     return userWithAppointments;
+  }
+
+  async findUserById(id: string) {
+    const user = await this.usersRepository.findOne({ where: { id } });
+    if (!user) {
+      throw new NotFoundException(`Usuario #${id} no encontrado`);
+    }
+    return {
+      user: {
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        appointments: user.appointments,
+      },
+    };
+  }
+
+  async updateUserInfo(id: string) {
+    const user = await this.usersRepository.findOne({ where: { id } });
+    if (!user) {
+      throw new NotFoundException(`Usuario #${id} no encontrado`);
+    }
+    // const updatedUser = await this.usersRepository.update();
   }
 }

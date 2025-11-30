@@ -29,8 +29,8 @@ export class Appointment {
   @Column('simple-array', { nullable: true }) // ["url1", "url2", "url3"]
   pictures?: string[];
 
-  @Column()
-  userId: number;
+  @Column({ type: 'uuid' })
+  userId: string; // ← UUID string
 
   @Column()
   serviceId: number;
@@ -46,7 +46,7 @@ export class Appointment {
   @Column()
   phone: string;
 
-  @ManyToOne(() => Artist, (artist) => artist.appointments) 
+  @ManyToOne(() => Artist, (artist) => artist.appointments)
   @JoinColumn({ name: 'artistId' })
   artist: Artist;
 

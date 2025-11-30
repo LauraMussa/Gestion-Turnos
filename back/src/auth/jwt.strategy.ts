@@ -15,7 +15,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: 'tattoo-studio-2025-super-seguro-argentina-laura', // Mismo .env
+      secretOrKey: 'tattoo-studio-2025-super-seguro-argentina-laura', 
     });
   }
 
@@ -24,7 +24,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     return {
       userId: user?.id,
       email: user?.email,
-      role: user?.role, // ← AGREGAR role
+      role: user?.role, 
       name: user?.name,
     };
   }

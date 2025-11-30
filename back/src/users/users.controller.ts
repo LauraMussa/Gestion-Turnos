@@ -1,4 +1,12 @@
-import { Controller, Get, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Req,
+  UseGuards,
+  UnauthorizedException,
+  Put,
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
 
@@ -20,6 +28,27 @@ export class UsersController {
     return this.userService.findUserWithAppointments(userId);
   }
 
+  @Get('/:userId')
+  @UseGuards(JwtAuthGuard)
+  async getUserById(@Param('userId') requestedId: string, @Req() req: any) {
+    const loggedId = req.user.userId;
+    if (requestedId !== loggedId) {
+      throw new UnauthorizedException(
+        'No tienes permisos para ver datos de usuario',
+      );
+    }
+    return this.userService.findUserById(requestedId);
+  }
 
-
+  @Put('update-info/:userId')
+  @UseGuards(JwtAuthGuard)
+  async updateUserInfo(@Param('userId') requestedId: string, @Req() req: any) {
+    const loggedId = req.user.userId;
+    if (requestedId !== loggedId) {
+      throw new UnauthorizedException(
+        'No tienes permisos para editar datos de usuario',
+      );
+    }
+    return this.userService.updateUserInfo(loggedId);
+  }
 }

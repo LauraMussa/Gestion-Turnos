@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { UsersModule } from './users/users.module';
@@ -8,16 +8,26 @@ import { ServicesModule } from './services/services.module';
 import { ArtistsModule } from './artists/artists.module';
 import { WorkingHoursModule } from './working-hours/working-hours.module';
 import { AdminModule } from './admin/admin.module';
+import typeormConfig from './config/typeorm.config';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'database.db',
-      entities: [__dirname + '/**/*.entity{.ts,.js}'],
-      synchronize: true,
+    ConfigModule.forRoot({
+      isGlobal: true,
+      load: [typeormConfig], // Cargamos la config aquí
+      envFilePath: '.env',
     }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => {
+        const typeOrmConfig = configService.get('typeorm');
+        if (!typeOrmConfig) {
+          throw new Error('TypeORM configuration not found');
+        }
+        return typeOrmConfig;
+      },
+    }),
+
     AdminModule,
     AppointmentsModule,
     UsersModule,

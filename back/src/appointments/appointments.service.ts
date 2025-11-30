@@ -3,7 +3,7 @@ import {
   CreateAppointmentDto,
   UpdateAppointmentDTO,
 } from './dtos/appointments.dto';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, Req } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Appointment } from './entities/appointment.entity';
 import { Like, Repository } from 'typeorm';
@@ -28,9 +28,11 @@ export class AppointmentsService {
   private extractHour(time: string): string {
     return time.split(':')[0];
   }
+
   async createAppointment(
     createAppointmentDto: CreateAppointmentDto,
-    userId: number,
+    userId: string,
+   
   ) {
     ////// Valida si SERVICE existe
     const service = await this.servicesRepository.findOne({
@@ -81,8 +83,9 @@ export class AppointmentsService {
       phone: createAppointmentDto.phone,
       userId,
       serviceId: createAppointmentDto.serviceId,
-      artistId: createAppointmentDto.artistId, // ← NUEVO
+      artistId: createAppointmentDto.artistId, 
       status: 'Activo',
+      // supabaseUserId: req.user.supabaseUserId, 
     });
 
     return this.appointmentsRepository.save(appointment);

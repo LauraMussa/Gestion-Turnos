@@ -2,8 +2,6 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from 'src/users/users.service';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
-import { User } from 'src/users/entities/user.entity';
-import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class AuthService {
@@ -12,17 +10,31 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async register(email: string, password: string, name: string) {
+  async register(
+    email: string,
+    password: string,
+    name: string,
+    dateOfBirth?: string,
+  ) {
     // Verifica si user ya existe
     const existingUser = await this.usersService.findByEmail(email);
     if (existingUser) {
       throw new UnauthorizedException('Email ya registrado');
     }
 
-    const user = await this.usersService.createUser(email, password, name);
+    const user = await this.usersService.createUser(
+      email,
+      password,
+      name,
+      'USER',
+      dateOfBirth,
+    );
 
     // Genera token
-    const payload = { sub: user.id, email: user.email };
+    const payload = {
+      sub: user.id,
+      email: user.email
+    };
     return {
       access_token: await this.jwtService.signAsync(payload),
       user: {
@@ -30,6 +42,7 @@ export class AuthService {
         email: user.email,
         name: user.name,
         role: user.role,
+        dateOfBirth: user.dateOfBirth,
       },
     };
   }
@@ -46,9 +59,9 @@ export class AuthService {
     }
 
     const payload = {
-      sub: user.id, 
+      sub: user.id,
       email: user.email,
-      role: user.role, 
+      role: user.role,
     };
 
     return {
@@ -58,6 +71,7 @@ export class AuthService {
         email: user.email,
         name: user.name,
         role: user.role,
+        dateOfBirth: user.dateOfBirth,
       },
     };
   }
