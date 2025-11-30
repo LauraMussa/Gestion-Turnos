@@ -12,9 +12,11 @@ import { CreateArtistDto } from 'src/artists/entities/artist.entity';
 import { AdminGuard } from 'src/auth/guards/admin.guard';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
 import { AdminService } from '../admin.service';
+import { Roles } from 'src/auth/decorators/roles.decorator';
 
 @Controller('artists')
 @UseGuards(JwtAuthGuard, AdminGuard)
+
 export class ArtistsController {
   constructor(private adminService: AdminService) {}
 

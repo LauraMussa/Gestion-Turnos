@@ -21,7 +21,7 @@ export class AppointmentsService {
     private usersRepository: Repository<User>,
     @InjectRepository(Service)
     private servicesRepository: Repository<Service>,
-    @InjectRepository(Artist) // ← NUEVO
+    @InjectRepository(Artist) 
     private artistsRepository: Repository<Artist>,
   ) {}
   

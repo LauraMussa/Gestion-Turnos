@@ -2,7 +2,6 @@ import { Controller, Get, Post, Body, Param, UseGuards } from '@nestjs/common';
 
 import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
 import { AdminGuard } from 'src/auth/guards/admin.guard';
-import { ServicesService } from 'src/services/services.service';
 import { AdminService } from '../admin.service';
 
 @Controller('services')
@@ -14,4 +13,6 @@ export class ServicesController {
   create(@Body() createServiceDto: any) {
     return this.adminService.createService(createServiceDto);
   }
+
+  
 }

@@ -1,21 +1,14 @@
-import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
+import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 
 @Injectable()
 export class AdminGuard implements CanActivate {
-  constructor(private reflector: Reflector) {}
-
   canActivate(context: ExecutionContext): boolean {
-    const requiredRole = this.reflector.getAllAndOverride('role', [
-      context.getHandler(),
-      context.getClass(),
-    ]);
+    const { user } = context.switchToHttp().getRequest();
     
-    if (!requiredRole) return true;
+    if (!user || user.role !== 'ADMIN') {
+      throw new ForbiddenException('Usuario no autorizado');
+    }
     
-    const request = context.switchToHttp().getRequest();
-    const user = request.user;
-    
-    return user && user.role === 'ADMIN';
+    return true;
   }
 }

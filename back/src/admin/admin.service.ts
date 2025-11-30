@@ -1,7 +1,12 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Artist } from 'src/artists/entities/artist.entity';
 import { Service } from 'src/services/entities/service.entity';
+import { User } from 'src/users/entities/user.entity';
 import { WorkingHours } from 'src/working-hours/entities/working-hours.entity';
 import { Repository } from 'typeorm';
 
@@ -14,6 +19,8 @@ export class AdminService {
     private servicesRepository: Repository<Service>,
     @InjectRepository(WorkingHours)
     private workingHoursRepository: Repository<WorkingHours>,
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
   ) {}
 
   async createArtist(createArtistDto: { name: string; specialty: string }) {
@@ -90,5 +97,21 @@ export class AdminService {
       createWorkingHoursDto,
     );
     return this.workingHoursRepository.save(workingHours);
+  }
+
+  async findByEmail(email: string): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { email } });
+  }
+
+  async findAllWithRelations() {
+    const usersWithAppointments = await this.usersRepository.find({
+      relations: ['appointments'],
+    });
+
+    return usersWithAppointments.filter((user) => user.appointments.length > 0);
+  }
+
+  async findAllUsers() {
+    return this.usersRepository.find();
   }
 }

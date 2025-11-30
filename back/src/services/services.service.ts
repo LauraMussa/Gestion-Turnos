@@ -15,7 +15,6 @@ export class ServicesService {
   }
 
 
-
   async findOne(id: number) {
     return this.servicesRepository.findOne({ where: { id } });
   }
