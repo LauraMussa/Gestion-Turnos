@@ -23,10 +23,7 @@ import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
 export class AppointmentsController {
   constructor(private appointmentsService: AppointmentsService) {}
 
-  @Get('/')
-  async getAllAppointments() {
-    return this.appointmentsService.getAllAppointments();
-  }
+ 
 
   @Get('/:appId')
   async getAppointmentsById(@Param() appId: string) {

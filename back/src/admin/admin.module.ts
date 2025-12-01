@@ -10,15 +10,17 @@ import { ServicesController } from './controllers/services.admin.controller';
 import { WorkingHoursController } from './controllers/working-hours.controller';
 import { UsersController } from './controllers/users.admin.controller';
 import { User } from 'src/users/entities/user.entity';
-
+import { AppointmentControllers } from './controllers/appointments.admin.controller';
+import { Appointment } from 'src/appointments/entities/appointment.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Artist, Service, WorkingHours,User])],
+  imports: [TypeOrmModule.forFeature([Artist, Service, WorkingHours, User,Appointment])],
   controllers: [
     ArtistsController,
     ServicesController,
     WorkingHoursController,
-    UsersController
+    UsersController,
+    AppointmentControllers,
   ],
   providers: [AdminService],
 })

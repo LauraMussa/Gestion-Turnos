@@ -131,9 +131,7 @@ export class AppointmentsService {
     };
   }
 
-  async getAllAppointments() {
-    return 'Obteniendo todos los turnos';
-  }
+
 
   async getAppointmentsByUser(userId: string) {
     return 'Obteniendo turnos por usuario';

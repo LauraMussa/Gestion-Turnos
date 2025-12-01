@@ -6,9 +6,11 @@ import {
   UseGuards,
   UnauthorizedException,
   Put,
+  Body,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
+import { UpdateUserDto } from './dtos/user.dto';
 
 @Controller('users')
 //////// Con esto protejo todas las rutas ////////
@@ -42,13 +44,17 @@ export class UsersController {
 
   @Put('update-info/:userId')
   @UseGuards(JwtAuthGuard)
-  async updateUserInfo(@Param('userId') requestedId: string, @Req() req: any) {
+  async updateUserInfo(
+    @Param('userId') requestedId: string,
+    @Req() req: any,
+    @Body() values: UpdateUserDto,
+  ) {
     const loggedId = req.user.userId;
     if (requestedId !== loggedId) {
       throw new UnauthorizedException(
         'No tienes permisos para editar datos de usuario',
       );
     }
-    return this.userService.updateUserInfo(loggedId);
+    return this.userService.updateUserInfo(loggedId, values);
   }
 }

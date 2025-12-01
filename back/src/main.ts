@@ -13,6 +13,6 @@ async function bootstrap() {
   app.enableCors();
   process.env.NODE_OPTIONS = '--dns-result-order=ipv4first';
   //  const port = process.env.PORT || 3000;
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3001);
 }
 bootstrap();

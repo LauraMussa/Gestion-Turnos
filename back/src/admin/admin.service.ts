@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { Appointment } from 'src/appointments/entities/appointment.entity';
 import { Artist } from 'src/artists/entities/artist.entity';
 import { Service } from 'src/services/entities/service.entity';
 import { User } from 'src/users/entities/user.entity';
@@ -21,6 +22,8 @@ export class AdminService {
     private workingHoursRepository: Repository<WorkingHours>,
     @InjectRepository(User)
     private usersRepository: Repository<User>,
+    @InjectRepository(Appointment)
+    private appointmentRepository: Repository<Appointment>,
   ) {}
 
   async createArtist(createArtistDto: { name: string; specialty: string }) {
@@ -113,5 +116,9 @@ export class AdminService {
 
   async findAllUsers() {
     return this.usersRepository.find();
+  }
+
+  async getAllAppointments() {
+    return this.appointmentRepository.find();
   }
 }

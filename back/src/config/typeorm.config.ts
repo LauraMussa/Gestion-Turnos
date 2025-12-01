@@ -13,7 +13,7 @@ const config = {
   database: process.env.DB_NAME,
   autoLoadEntities: true,
   synchronize: true, /// solo true en desarrollo
-  dropSchema: true,
+  // dropSchema: true,
   ssl: {
     rejectUnauthorized: false, // Necesario para Supabase
   },

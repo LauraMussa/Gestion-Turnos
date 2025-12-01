@@ -4,6 +4,7 @@ import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { Appointment } from 'src/appointments/entities/appointment.entity';
+import { UpdateUserDto } from './dtos/user.dto';
 
 @Injectable()
 export class UsersService {
@@ -74,11 +75,25 @@ export class UsersService {
     };
   }
 
-  async updateUserInfo(id: string) {
+  async updateUserInfo(id: string, values: UpdateUserDto) {
     const user = await this.usersRepository.findOne({ where: { id } });
     if (!user) {
       throw new NotFoundException(`Usuario #${id} no encontrado`);
     }
-    // const updatedUser = await this.usersRepository.update();
+
+    if (values.password) {
+      values.password = await bcrypt.hash(values.password, 10);
+    }
+
+    await this.usersRepository.update(id, values);
+
+    const updatedUser = await this.usersRepository.findOne({ where: { id } });
+    
+    if (!updatedUser) {
+      throw new NotFoundException('Error al recuperar usuario actualizado');
+    }
+    
+    const { password, ...userWithoutPassword } = updatedUser;
+    return userWithoutPassword;
   }
 }
