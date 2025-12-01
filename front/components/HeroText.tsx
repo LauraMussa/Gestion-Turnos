@@ -1,13 +1,13 @@
 
-import { Menu, Instagram, Facebook, Twitter, ChevronRight } from "lucide-react";
-import FollowUsBar from "./FollowUsBar";
+import { ChevronRight } from "lucide-react";
+
 const HeroText = () => {
   return (
-    <div className="flex  text-font-light flex-1 flex-col justify-center ml-4 max-w-2xl">
+    <div className="flex text-[#ece7da]/80  flex-1 flex-col justify-center ml-4 max-w-2xl">
     
       <h1 className="font-serif text-5xl leading-none  md:text-7xl lg:text-8xl">
         ETERNAL <br />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-font-light to-zinc-600 ">
+        <span >
           MEMORIES
         </span>
       </h1>

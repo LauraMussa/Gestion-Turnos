@@ -1,66 +1,22 @@
 "use client";
+import { works } from "@/moks/tattooMoks";
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
 
 // Definimos la estructura de cada ítem del portafolio
-interface TattooWork {
-  id: number;
-  title: string; // Ej: "Blackwork", "Realismo"
-  artist: string; // Ej: "By Alex Ink"
-  image: string; // URL de la foto
-  description: string; // Breve descripción opcional
-}
-//  realista, neotradicional,irezumi, blackwork, dotwork, japonés, tribal y acuarela
-const works: TattooWork[] = [
-  {
-    id: 1,
-    title: "IREZUMI",
-    artist: "Marian Moisk",
-    description: "Dragones y fuerza",
-    image: "/images/JaponeseTatto.png",
-  },
-  {
-    id: 2,
-    title: "REALISMO",
-    artist: "Maria Void",
-    description: "Retratos vivos",
-    image: "/images/realisticTattoo.png",
-  },
-  {
-    id: 3,
-    title: "NEOTRAD",
-    artist: "Leo Dagger",
-    description: "Color sólido",
-    image: "/images/NeotraditionalTattoo.png",
-  },
-  {
-    id: 4,
-    title: "BLACKWORK",
-    artist: "Raven Soul",
-    description: "Oscuridad pura",
-    image: "/images/BlackWorkTattoo.png",
-  },
-  {
-    id: 5,
-    title: "FINE LINE",
-    artist: "Ana Needle",
-    description: "Detalle mínimo",
-    image: "/images/FineLineTattoo2.png",
-  },
-];
+
+
 
 const Portfolio = () => {
   // Estado para saber cuál está activo (hover). Null = ninguno.
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
-    <section className="w-full  py-20 px-4 md:px-20">
-      {/* Título de la sección */}
+    <section id="portfolio" className="w-full  py-20 px-4 md:px-20">
+  
       <div className="mb-12 flex items-end gap-4 border-b border-border-dark  -dark pb-4">
         <h2 className="text-3xl md:text-4xl font-serif text-font-light tracking-wide">PORTFOLIO</h2>
       </div>
 
-      {/* Contenedor del Acordeón */}
       <div className="flex h-[600px] w-full gap-2 overflow-hidden">
         {works.map((work) => (
           <div
@@ -69,16 +25,16 @@ const Portfolio = () => {
             onMouseLeave={() => setActiveId(null)}
             className={`
               relative cursor-pointer overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]
-              ${activeId === work.id ? "flex-[3] grayscale-0" : "flex-1 grayscale"}
+              ${activeId === work.id ? "flex-[2.5] grayscale-0" : "flex-1 grayscale"}
               ${activeId !== null && activeId !== work.id ? "opacity-30" : "opacity-100"} 
               hover:grayscale-0
             `}
           >
-            {/* Imagen de Fondo */}
+      
             <img
               src={work.image}
               alt={work.title}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-110"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-105"
             />
 
             {/* Overlay Gradiente Oscuro (siempre visible un poco, más fuerte abajo) */}
