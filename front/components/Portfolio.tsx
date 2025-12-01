@@ -56,7 +56,7 @@ const Portfolio = () => {
   return (
     <section className="w-full  py-20 px-4 md:px-20">
       {/* Título de la sección */}
-      <div className="mb-12 flex items-end gap-4 border-b border-zinc-800 pb-4">
+      <div className="mb-12 flex items-end gap-4 border-b border-border-dark  -dark pb-4">
         <h2 className="text-3xl md:text-4xl font-serif text-font-light tracking-wide">PORTFOLIO</h2>
       </div>
 

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-:root {
-  --background: #464649;
+/* :root {
+  --background: #222224;
   --font-light: #ece7da;
-  /* --border-dark: */
+  --border-dark: #464649;
 }
 
 @theme inline {
@@ -11,25 +11,59 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-border-dark: var(--border-dark);
   --color-font-light: var(--font-light);
   --color-gold-50: #eddaa3;
   --color-gold-100: #d9c285;
   --color-gold-200: #c5aa69;
-  --color-gold-500: #b1924e; /* BASE */
+  --color-gold-500: #b1924e;]
   --color-gold-700: #8e753e;
   --color-gold-800: #6b582f;
   --color-gold-900: #4a3c20;
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
 
+ 
+  */
+
+/* --- 1. Definimos los colores para Light Mode (Por defecto) --- */
+:root {
+  /* Fondo claro (papel antiguo suave) */
+  --background: #ece7da;
+  /* Texto oscuro (casi negro) */
+  --foreground: #171717;
+  /* Color de acento o textos secundarios */
+  --font-light: #52525b;
+
+  /* Bordes claros */
+  --border-dark: #22222485;
+}
 html,
+.dark {
+  --background: #222224;
+  --foreground: #ece7da;
+  --font-light: #ece7da;
+  --border-dark: #464649;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-font-light: var(--font-light);
+  --color-border-dark: var(--border-dark);
+
+  --color-gold-50: #eddaa3;
+  --color-gold-100: #d9c285;
+  --color-gold-200: #c5aa69;
+  --color-gold-500: #b1924e;
+  --color-gold-700: #8e753e;
+  --color-gold-800: #6b582f;
+  --color-gold-900: #4a3c20;
+}
+
 body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  color: var(--foreground);
 }

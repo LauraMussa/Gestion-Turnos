@@ -8,11 +8,11 @@ const LandingPage = () => {
       {/* --- FONDO COMPLETO (Background Image) --- */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/backgroundTattoo10.png"
+          src="/images/tattooStudio7.png"
           alt="Background"
           className="h-full w-full object-cover object-center grayscale brightness-50 contrast-125"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-black/60 via-black/40 to-black/0"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/60  to-black/20"></div>
       </div>
       {/* --- CONTENIDO (Z-Index alto para estar sobre la imagen) --- */}
       <div className="relative z-10 flex min-h-screen flex-col justify-between px-6 py-8 md:px-16">

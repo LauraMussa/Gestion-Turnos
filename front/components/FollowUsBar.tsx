@@ -4,7 +4,7 @@ const FollowUsBar = () => {
   return (
     <div>
       {" "}
-      <div className="fixed left-8 top-1/2 transform -translate-y-1/2 hidden lg:flex flex-col items-center gap-8 z-40">
+      <div className="fixed left-4 top-1/2 transform -translate-y-1/2 hidden lg:flex flex-col items-center gap-8 z-40">
         <div className="h-24 w-[1px] bg-zinc-700"></div>
         <a href="#" className="text-zinc-500 hover:text-gold-200 transition transform hover:-translate-y-1">
           <Instagram size={20} />

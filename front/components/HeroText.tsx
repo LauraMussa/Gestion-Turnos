@@ -4,7 +4,7 @@ import FollowUsBar from "./FollowUsBar";
 const HeroText = () => {
   return (
     <div className="flex  text-font-light flex-1 flex-col justify-center ml-4 max-w-2xl">
-      <FollowUsBar />
+    
       <h1 className="font-serif text-5xl leading-none  md:text-7xl lg:text-8xl">
         ETERNAL <br />
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-font-light to-zinc-600 ">
