@@ -33,20 +33,26 @@
   /* Texto oscuro (casi negro) */
   --foreground: #504f4f9d;
   /* Color de acento o textos secundarios */
-  --font-light: #63636d;
-
+  --font-light: #585862;
   /* Bordes claros */
   --border-dark: #22222485;
-
   --navbar-bg: #151513b3;
+  --color-font-gray: #666565;
+  --koi-src: url("/vectors/KoiDark.svg");
+  --color-text-gold: #b1924e;
+  /* --color-text-gold-secondary: #b1924e; */
 }
 html,
 .dark {
   --background: #1f1f1f;
-  --font-light: #ece7da;
-  --foreground: #ababab9d;
+  --font-light: hsl(43, 32%, 89%);
+  --foreground: rgba(171, 171, 171, 0.616);
   --border-dark: #464649;
   --navbar-bg: #78767124;
+  --koi-src: url("/vectors/KoiLight.svg");
+  --color-font-gray: #818080;
+  --color-text-gold: #c5aa69;
+  /* --color-text-gold-secondary:#b1924e ; */
 }
 
 @theme inline {
@@ -56,8 +62,8 @@ html,
   --color-font-light: var(--font-light);
   --color-border-dark: var(--border-dark);
 
-  --color-gold-50: #eddaa3;
-  --color-gold-100: #d9c285;
+  /* --color-gold-50: #eddaa3; */
+  /* --color-gold-100: #d9c285; */
   --color-gold-200: #c5aa69;
   --color-gold-500: #b1924e;
   --color-gold-700: #8e753e;
@@ -65,6 +71,10 @@ html,
   --color-gold-900: #4a3c20;
 
   --color-navbar-bg: var(--navbar-bg);
+  --koi-url: var(--koi-src);
+  --color-gray-text: var(--color-font-gray);
+  --color-gold-text: var(--color-text-gold);
+  --color-gold-secondary: var(--color-text-gold-secondary);
 }
 
 html,

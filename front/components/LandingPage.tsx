@@ -1,29 +1,19 @@
-import React from 'react'
-import Navbar from './Navbar';
-import HeroText from './HeroText';
+import { KoiFishSpotlightImage } from "@/public/vectors/koiFish";
+import HeroText from "./HeroText";
 
 const LandingPage = () => {
-    return (
-    <div className="  relative min-h-screen w-full overflow-hidden font-sans  selection:bg-[#a79658]600 selection:text-black">
-      {/* --- FONDO COMPLETO (Background Image) --- */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/images/tattooStudio7.png"
-          alt="Background"
-          className="h-full w-full object-cover object-center grayscale brightness-50 contrast-125"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-black/60  to-black/20"></div>
-      </div>
-      {/* --- CONTENIDO (Z-Index alto para estar sobre la imagen) --- */}
-      <div className="relative z-10 flex min-h-screen flex-col justify-between px-6 py-8 md:px-16">
-     
-        <Navbar />
-        <HeroText />
-  
+  return (
+    <div className="  relative  w-full overflow-hidden font-sans  selection:bg-[#a79658]600 selection:text-black">
+      <div className="relative flex  px-6 py-8 md:px-16">
+        <div className="flex min-h-screen w-200">
+          <HeroText />
+        </div>
+        <div className="absolute right-50   w-[900px] h-[900px] pointer-events-auto">
+          <KoiFishSpotlightImage className="w-full h-full" />
+        </div>
       </div>
     </div>
   );
-  
-}
+};
 
-export default LandingPage
+export default LandingPage;
