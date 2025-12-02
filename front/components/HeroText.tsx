@@ -17,8 +17,7 @@ const HeroText = () => {
         <button className="cursor-pointer group relative flex overflow-hidden rounded-sm items-center justify-center gap-3 border border-gold-text px-8 py-4 backdrop-blur-sm transition-all  ">
           <span className="absolute inset-0 w-0 bg-gold-text transition-all duration-400 ease-out group-hover:w-full"></span>
 
-          {/* CONTENIDO DEL BOTÓN (Debe tener z-index para quedar arriba del fondo) */}
-          <div className="relative z-10 flex items-center gap-3">
+           <div className="relative z-10 flex items-center gap-3">
             <span className="text-sm font-bold uppercase tracking-widest text-gold-text group-hover:text-background transition-colors duration-300">
               Reservar Turno
             </span>

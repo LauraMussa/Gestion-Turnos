@@ -8,7 +8,7 @@ const LandingPage = () => {
         <div className="flex min-h-screen w-200">
           <HeroText />
         </div>
-        <div className="absolute right-50   w-[900px] h-[900px] pointer-events-auto">
+        <div className="absolute right-50  w-[900px] h-[900px] pointer-events-auto">
           <KoiFishSpotlightImage className="w-full h-full" />
         </div>
       </div>

@@ -14,7 +14,6 @@ const ThemeSideBar = () => {
 
   return (
     <div className="fixed right-4 top-1/2 transform -translate-y-1/2 hidden lg:flex flex-col items-center gap-4 z-40">
-      
       {/* Línea Superior */}
       <div className="h-15 w-[1px] bg-zinc-700"></div>
 
@@ -27,11 +26,11 @@ const ThemeSideBar = () => {
         >
           {/* Lógica visual del icono */}
           {theme === "dark" ? (
-             // Si es dark, mostramos el Sol para cambiar a Light
-             <Sun size={20} className="transition-transform duration-500 rotate-0 group-hover:rotate-90" />
+            // Si es dark, mostramos el Sol para cambiar a Light
+            <Sun size={20} className="transition-transform duration-500 rotate-0 group-hover:rotate-90" />
           ) : (
-             // Si es light, mostramos la Luna para cambiar a Dark
-             <Moon size={20} className="transition-transform duration-500 rotate-0 group-hover:-rotate-12" />
+            // Si es light, mostramos la Luna para cambiar a Dark
+            <Moon size={20} className="transition-transform duration-500 rotate-0 group-hover:-rotate-12" />
           )}
         </button>
       ) : (
@@ -44,7 +43,7 @@ const ThemeSideBar = () => {
 
       {/* Texto Vertical */}
       <span
-        className="writing-vertical-rl text-xs text-zinc-500 tracking-[0.2em] uppercase rotate-180 cursor-pointer hover:text-gold-200 transition-colors"
+        className="writing-vertical-rl text-xs text-zinc-500 tracking-[0.2em] uppercase rotate-180 cursor-pointer hover:text-gold-text transition-colors"
         style={{ writingMode: "vertical-rl" }}
         onClick={() => mounted && setTheme(theme === "dark" ? "light" : "dark")}
       >

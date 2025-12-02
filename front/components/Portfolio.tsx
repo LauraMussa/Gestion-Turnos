@@ -2,19 +2,15 @@
 import { works } from "@/moks/tattooMoks";
 import { useState } from "react";
 
-// Definimos la estructura de cada ítem del portafolio
-
-
 
 const Portfolio = () => {
-  // Estado para saber cuál está activo (hover). Null = ninguno.
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
-    <section id="portfolio" className="w-full  py-20 px-4 md:px-20">
+    <section id="artists" className="w-full  py-20 px-4 md:px-20">
   
       <div className="mb-12 flex items-end gap-4 border-b border-border-dark  -dark pb-4">
-        <h2 className="text-3xl md:text-4xl font-serif text-font-light tracking-wide">PORTFOLIO</h2>
+        <h2 className="text-3xl md:text-4xl font-serif text-font-light tracking-wide">ARTISTAS</h2>
       </div>
 
       <div className="flex h-[600px] w-full gap-2 overflow-hidden">
