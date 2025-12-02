@@ -1,7 +1,7 @@
 // components/auth/AuthLayout.tsx
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { KoiFishSpotlightImage } from "@/public/vectors/koiFish";
+import ThemeSideBar from "../ThemeSideBar";
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -22,7 +22,7 @@ export const AuthLayout = ({
 }: AuthLayoutProps) => {
   return (
     <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden p-4">
-      {/* Botón volver flotante */}
+    
       <Link
         href="/"
         className="absolute top-8 left-8 flex items-center gap-2 text-sm uppercase tracking-widest text-font-light hover:text-gold-text transition-colors duration-300"
@@ -30,11 +30,8 @@ export const AuthLayout = ({
         <ChevronLeft size={16} />
         Volver
       </Link>
-     
-      {/* Tarjeta de Autenticación */}
+     <ThemeSideBar/>
       <div className="w-full max-w-md relative z-10 ">
-        {/* Decoración de borde dorado sutil */}
-        {/* <div className="absolute -inset-0.5  rounded-sm blur opacity-30 "></div> */}
 
         <div className="relative bg-background/80 backdrop-blur-md border border-border-dark  p-8 md:p-12 rounded-lg ">
           <div className="mb-8 text-center">

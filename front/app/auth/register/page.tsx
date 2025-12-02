@@ -1,9 +1,11 @@
 "use client";
+import { useAuth } from "@/app/context/AuthContext";
 import { AuthLayout } from "@/components/autForms/AuthLayout";
 import { Divider } from "@/components/autForms/Divider";
 import { GoogleButton } from "@/components/autForms/GoogleButton";
 import { Input } from "@/components/autForms/input";
 import { KoiFishSpotlightImage } from "@/public/vectors/koiFish";
+import { registerService } from "@/services/auth.services";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
@@ -14,23 +16,33 @@ const RegisterSchema = Yup.object().shape({
     .min(8, "Mínimo 8 caracteres")
     .matches(/[A-Z]/, "Debe tener una mayúscula")
     .required("Contraseña requerida"),
-  confirmPassword: Yup.string()
+  repeatPassword: Yup.string()
     .oneOf([Yup.ref("password")], "Las contraseñas no coinciden")
     .required("Confirma tu contraseña"),
+  dateOfBirth: Yup.string(),
 });
 
 export default function RegisterPage() {
+  const { signup } = useAuth();
   const formik = useFormik({
     initialValues: {
       name: "",
       email: "",
       password: "",
-      confirmPassword: "",
+      repeatPassword: "",
+      dateOfBirth: "",
     },
     validationSchema: RegisterSchema,
-    onSubmit: (values) => {
-      console.log("Register Values:", values);
-      // authService.register(...)
+    onSubmit: async () => {
+      try {
+        await signup(formik.values);
+        alert("Exito!");
+      } catch (error) {
+        console.log("Hubo un error al registrar usuario", error);
+        throw error;
+      } finally {
+        formik.setSubmitting(false);
+      }
     },
   });
 
@@ -40,10 +52,12 @@ export default function RegisterPage() {
       subtitle="Únete para reservar tu próxima pieza de arte"
       linkText="¿Ya tienes cuenta?"
       linkAction="Inicia Sesión"
-      linkHref="/login"
+      linkHref="/auth/login"
     >
-    
-      <form onSubmit={formik.handleSubmit} className="flex z-99  flex-col">
+      <form onSubmit={formik.handleSubmit} className="flex z-99 flex-col gap-1">
+        {" "}
+        {/* gap reducido para mejor flujo */}
+        {/* NOMBRE COMPLETO */}
         <Input
           label="Nombre Completo"
           name="name"
@@ -54,7 +68,7 @@ export default function RegisterPage() {
           error={formik.errors.name}
           touched={formik.touched.name}
         />
-
+        {/* EMAIL */}
         <Input
           label="Email"
           name="email"
@@ -66,9 +80,23 @@ export default function RegisterPage() {
           error={formik.errors.email}
           touched={formik.touched.email}
         />
-
+        {/* FECHA DE NACIMIENTO (FILA INDEPENDIENTE) */}
+        <Input
+          label="Fecha de nacimiento"
+          name="dateOfBirth"
+          type="date"
+          placeholder="" // Dejar vacío para que el navegador muestre dd/mm/aaaa
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          value={formik.values.dateOfBirth}
+          error={formik.errors.dateOfBirth}
+          touched={formik.touched.dateOfBirth}
+        />
+        {/* CONTRASEÑAS (EN FILA DE 2 COLUMNAS) */}
         <div className="flex gap-4">
-          <div className="w-full">
+          <div className="w-1/2">
+            {" "}
+            {/* w-1/2 asegura distribución equitativa */}
             <Input
               label="Contraseña"
               name="password"
@@ -81,21 +109,20 @@ export default function RegisterPage() {
               touched={formik.touched.password}
             />
           </div>
-          <div className="w-full">
+          <div className="w-1/2">
             <Input
-              label="Confirmar"
-              name="confirmPassword"
+              label="Confirmar" // Label más corto ayuda
+              name="repeatPassword"
               type="password"
               placeholder="••••••••"
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              value={formik.values.confirmPassword}
-              error={formik.errors.confirmPassword}
-              touched={formik.touched.confirmPassword}
+              value={formik.values.repeatPassword}
+              error={formik.errors.repeatPassword}
+              touched={formik.touched.repeatPassword}
             />
           </div>
         </div>
-
         <button
           type="submit"
           disabled={!formik.isValid || formik.isSubmitting || !formik.dirty}
@@ -105,9 +132,7 @@ export default function RegisterPage() {
             {formik.isSubmitting ? "Creando..." : "Registrarse"}
           </span>
         </button>
-
         <Divider />
-
         <GoogleButton text="Registrarse con Google" onClick={() => console.log("Google Register")} />
       </form>
     </AuthLayout>

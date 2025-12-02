@@ -47,7 +47,7 @@ const ThemeSideBar = () => {
         style={{ writingMode: "vertical-rl" }}
         onClick={() => mounted && setTheme(theme === "dark" ? "light" : "dark")}
       >
-        {mounted && theme === "dark" ? "Light Mode" : "Light Mode"}
+        {mounted && theme === "dark" ? "Dark Mode" : "Light Mode"}
       </span>
     </div>
   );

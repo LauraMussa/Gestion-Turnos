@@ -27,7 +27,7 @@ export default function LoginPage() {
       subtitle="Ingresa a tu cuenta para gestionar tus turnos"
       linkText="¿No tienes cuenta?"
       linkAction="Regístrate"
-      linkHref="/register"
+      linkHref="/auth/register"
     >
       <form onSubmit={formik.handleSubmit} className="flex flex-col">
         <Input

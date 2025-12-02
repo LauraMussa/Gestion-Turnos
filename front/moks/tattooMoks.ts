@@ -1,4 +1,4 @@
-import { TattooStyle } from "@/types/tattooTypes";
+import { TattooStyle } from "@/types/tattoo.types";
 export const works: TattooStyle[] = [
   {
     id: 1,
