@@ -4,7 +4,7 @@ import FollowUsBar from "@/components/FollowUsBar";
 import LandingPage from "@/components/LandingPage";
 import Portfolio from "@/components/Portfolio";
 import ThemeSideBar from "@/components/ThemeSideBar";
-import { useItemsNabar } from "./hooks/useItemsNabar";
+import { useItemsNabar } from "../hooks/useItemsNabar";
 
 const page = () => {
   const items = useItemsNabar();

@@ -4,20 +4,18 @@ import { Divider } from "@/components/autForms/Divider";
 import { GoogleButton } from "@/components/autForms/GoogleButton";
 import { Input } from "@/components/autForms/input";
 import { useFormik } from "formik";
-import * as Yup from "yup";
-
-const LoginSchema = Yup.object().shape({
-  email: Yup.string().email("Email inválido").required("El email es requerido"),
-  password: Yup.string().required("La contraseña es requerida"),
-});
+import { AppDispatch, useAppSelector } from "@/redux/store";
+import { useDispatch } from "react-redux";
+import { LoginSchema } from "@/schemas/auth.schema";
+import { loginAsync } from "@/redux/features/auth-slice";
 
 export default function LoginPage() {
+  const distpatch = useDispatch<AppDispatch>();
   const formik = useFormik({
     initialValues: { email: "", password: "" },
     validationSchema: LoginSchema,
-    onSubmit: (values) => {
-      console.log("Login Values:", values);
-      // authService.login(values)
+    onSubmit: () => {
+      distpatch(loginAsync(formik.values));
     },
   });
 
@@ -25,7 +23,7 @@ export default function LoginPage() {
     <AuthLayout
       title="Bienvenido"
       subtitle="Ingresa a tu cuenta para gestionar tus turnos"
-      linkText="¿No tienes cuenta?"
+      linkText="No tienes cuenta?"
       linkAction="Regístrate"
       linkHref="/auth/register"
     >
@@ -55,8 +53,11 @@ export default function LoginPage() {
         />
 
         <div className="flex justify-end mb-6 -mt-2">
-          <a href="#" className="text-[10px] text-gray-text hover:text-gold-text transition-colors uppercase tracking-wider">
-            ¿Olvidaste tu contraseña?
+          <a
+            href="#"
+            className="text-[10px] text-gray-text hover:text-gold-text transition-colors uppercase tracking-wider"
+          >
+            Olvidaste tu contraseña?
           </a>
         </div>
 
@@ -72,7 +73,7 @@ export default function LoginPage() {
         </button>
 
         <Divider />
-        
+
         <GoogleButton onClick={() => console.log("Google Login")} />
       </form>
     </AuthLayout>

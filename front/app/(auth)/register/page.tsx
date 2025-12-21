@@ -1,29 +1,18 @@
 "use client";
-import { useAuth } from "@/app/context/AuthContext";
+
 import { AuthLayout } from "@/components/autForms/AuthLayout";
 import { Divider } from "@/components/autForms/Divider";
 import { GoogleButton } from "@/components/autForms/GoogleButton";
 import { Input } from "@/components/autForms/input";
-import { KoiFishSpotlightImage } from "@/public/vectors/koiFish";
-import { registerService } from "@/services/auth.services";
-import { useFormik } from "formik";
-import * as Yup from "yup";
+import { useAppDispatch, useAppSelector } from "@/hooks/useAppDispatch";
+import { registerAsync } from "@/redux/features/auth-slice";
+import { RegisterSchema } from "@/schemas/auth.schema";
 
-const RegisterSchema = Yup.object().shape({
-  name: Yup.string().min(2, "Muy corto").required("Nombre requerido"),
-  email: Yup.string().email("Email inválido").required("Email requerido"),
-  password: Yup.string()
-    .min(8, "Mínimo 8 caracteres")
-    .matches(/[A-Z]/, "Debe tener una mayúscula")
-    .required("Contraseña requerida"),
-  repeatPassword: Yup.string()
-    .oneOf([Yup.ref("password")], "Las contraseñas no coinciden")
-    .required("Confirma tu contraseña"),
-  dateOfBirth: Yup.string(),
-});
+import { useFormik } from "formik";
 
 export default function RegisterPage() {
-  const { signup } = useAuth();
+  const { loading, error, isAuth } = useAppSelector((state) => state.auth);
+  const dispatch = useAppDispatch();
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -35,8 +24,8 @@ export default function RegisterPage() {
     validationSchema: RegisterSchema,
     onSubmit: async () => {
       try {
-        await signup(formik.values);
-        alert("Exito!");
+        const data = await dispatch(registerAsync(formik.values)).unwrap();
+        console.log("esta es mi data", data);
       } catch (error) {
         console.log("Hubo un error al registrar usuario", error);
         throw error;
@@ -52,12 +41,10 @@ export default function RegisterPage() {
       subtitle="Únete para reservar tu próxima pieza de arte"
       linkText="¿Ya tienes cuenta?"
       linkAction="Inicia Sesión"
-      linkHref="/auth/login"
+      linkHref="/login"
     >
       <form onSubmit={formik.handleSubmit} className="flex z-99 flex-col gap-1">
         {" "}
-        {/* gap reducido para mejor flujo */}
-        {/* NOMBRE COMPLETO */}
         <Input
           label="Nombre Completo"
           name="name"
@@ -85,14 +72,13 @@ export default function RegisterPage() {
           label="Fecha de nacimiento"
           name="dateOfBirth"
           type="date"
-          placeholder="" // Dejar vacío para que el navegador muestre dd/mm/aaaa
+          placeholder="" 
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           value={formik.values.dateOfBirth}
           error={formik.errors.dateOfBirth}
           touched={formik.touched.dateOfBirth}
         />
-        {/* CONTRASEÑAS (EN FILA DE 2 COLUMNAS) */}
         <div className="flex gap-4">
           <div className="w-1/2">
             {" "}
@@ -111,7 +97,7 @@ export default function RegisterPage() {
           </div>
           <div className="w-1/2">
             <Input
-              label="Confirmar" // Label más corto ayuda
+              label="Confirmar" 
               name="repeatPassword"
               type="password"
               placeholder="••••••••"

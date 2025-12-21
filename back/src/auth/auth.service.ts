@@ -16,7 +16,6 @@ export class AuthService {
     name: string,
     dateOfBirth?: string,
   ) {
-    // Verifica si user ya existe
     const existingUser = await this.usersService.findByEmail(email);
     if (existingUser) {
       throw new UnauthorizedException('Email ya registrado');
