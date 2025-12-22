@@ -4,18 +4,27 @@ import { Divider } from "@/components/autForms/Divider";
 import { GoogleButton } from "@/components/autForms/GoogleButton";
 import { Input } from "@/components/autForms/input";
 import { useFormik } from "formik";
-import { AppDispatch, useAppSelector } from "@/redux/store";
+import { AppDispatch } from "@/redux/store";
 import { useDispatch } from "react-redux";
 import { LoginSchema } from "@/schemas/auth.schema";
 import { loginAsync } from "@/redux/features/auth-slice";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const distpatch = useDispatch<AppDispatch>();
+  const router = useRouter();
+
   const formik = useFormik({
     initialValues: { email: "", password: "" },
     validationSchema: LoginSchema,
-    onSubmit: () => {
-      distpatch(loginAsync(formik.values));
+    onSubmit: async () => {
+      try {
+        await distpatch(loginAsync(formik.values)).unwrap();
+        router.push("/");
+      } catch (error) {
+        console.log(error);
+        throw error;
+      }
     },
   });
 

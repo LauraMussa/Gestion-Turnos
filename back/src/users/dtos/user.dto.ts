@@ -43,11 +43,9 @@ export class CreateUserDTO {
 
   @IsString()
   @IsNotEmpty()
-  @Validate(EqualPasswordsValidator) // ← Valida que coincidan
+  @Validate(EqualPasswordsValidator) 
   repeatPassword: string;
 
-  @IsString()
-  supabaseId?: string;
 }
 
 export class UpdateUserDto {
